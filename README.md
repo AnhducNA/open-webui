@@ -120,6 +120,7 @@ Open WebUI can be installed using pip, the Python package installer. Before proc
 
    ```bash
    pip install open-webui
+   python -m pip install open-webui
    ```
 
 2. **Running Open WebUI**:
@@ -127,6 +128,8 @@ Open WebUI can be installed using pip, the Python package installer. Before proc
 
    ```bash
    open-webui serve
+   python -c "import open_webui; open_webui.app()" serve
+   python -m uvicorn open_webui.main:app --host 0.0.0.0 --port 8080
    ```
 
 This will start the Open WebUI server, which you can access at [http://localhost:8080](http://localhost:8080)
