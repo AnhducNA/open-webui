@@ -237,9 +237,29 @@ if FROM_INIT_PY:
 
     DATA_DIR = Path(os.getenv('DATA_DIR', OPEN_WEBUI_DIR / 'data'))
 
-STATIC_DIR = Path(os.getenv('STATIC_DIR', OPEN_WEBUI_DIR / 'static'))
 
-FONTS_DIR = Path(os.getenv('FONTS_DIR', OPEN_WEBUI_DIR / 'static' / 'fonts'))
+def resolve_static_dir(
+    *,
+    package_static_dir: Optional[Path] = None,
+    workspace_static_dir: Optional[Path] = None,
+    env_value: Optional[str] = None,
+) -> Path:
+    package_static_dir = package_static_dir or (OPEN_WEBUI_DIR / 'static')
+    workspace_static_dir = workspace_static_dir or (BASE_DIR / 'static')
+    env_value = env_value or os.getenv('STATIC_DIR')
+
+    if env_value:
+        return Path(env_value).expanduser().resolve()
+
+    if workspace_static_dir.exists() and (workspace_static_dir / 'favicon.png').exists():
+        return workspace_static_dir.resolve()
+
+    return package_static_dir.resolve()
+
+
+STATIC_DIR = resolve_static_dir()
+
+FONTS_DIR = Path(os.getenv('FONTS_DIR', STATIC_DIR / 'fonts'))
 
 FRONTEND_BUILD_DIR = Path(os.getenv('FRONTEND_BUILD_DIR', BASE_DIR / 'build')).resolve()
 
